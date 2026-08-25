@@ -47,18 +47,13 @@ func aceParse(c *caddy.Controller) ([]*Config, error) {
 	}
 
 	for c.Next() {
-
-		args := c.RemainingArgs()
-
-		switch len(args) {
-		case 0:
-			continue
-		case 1:
-			ace.Path = args[0]
-		default:
-			continue
+		switch c.Val() {
+		case "path":
+			if c.Narg() != 1 {
+				return nil, c.Errf("path requires exactly 1 argument, got %d", c.Narg())
+			}
+			ace.Path = c.Arg(1)
 		}
-
 	}
 
 	aceconfigs = append(aceconfigs, ace)
